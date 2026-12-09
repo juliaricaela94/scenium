@@ -75,13 +75,19 @@ if (isset($_SESSION['user_id'])) {
     fb_stop('Please log out before using Facebook sign-in.');
 }
 
-$configPath = getenv('SCENIUM_FACEBOOK_CONFIG') ?: 'C:/xampp/scenium-private/facebook-config.php';
-
-if (!is_file($configPath)) {
-    fb_stop('The private Facebook configuration file was not found.');
+if (getenv('FB_APP_ID')) {
+    $facebook = [
+        'app_id'       => getenv('FB_APP_ID'),
+        'app_secret'   => getenv('FB_APP_SECRET') ?: '',
+        'redirect_uri' => getenv('FB_REDIRECT_URI') ?: '',
+    ];
+} else {
+    $localConfigPath = 'D:/database/htdocs/scenium-private/facebook-config.php';
+    if (!is_file($localConfigPath)) {
+        fb_stop('The private Facebook configuration file was not found.');
+    }
+    $facebook = require $localConfigPath;
 }
-
-$facebook = require $configPath;
 
 if (
     !is_array($facebook) ||
