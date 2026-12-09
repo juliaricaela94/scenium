@@ -60,12 +60,23 @@ require_role('Maintenance Staff');
   </span>
 
   <h2>Equipment</h2>
-  <p>View equipment counts, current statuses, and inspection history.</p>
+  <p>Add equipment, inspect units, and update equipment conditions.</p>
 
   <span class="owner-tile-link">
     Open equipment <span aria-hidden="true">→</span>
   </span>
 </a>
+    <a class="owner-tile owner-bookings" href="../equipment-add.php">
+      <span class="owner-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <path d="M12 8v8M8 12h8"/>
+        </svg>
+      </span>
+      <h2>Add Equipment</h2>
+      <p>Register equipment models and create individual units with QR labels.</p>
+      <span class="owner-tile-link">Add equipment <span aria-hidden="true">→</span></span>
+    </a>
   </nav>
 
 </section>

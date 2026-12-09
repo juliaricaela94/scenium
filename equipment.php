@@ -450,7 +450,7 @@ if ($selected) {
     <h1><?= $canEdit ? 'Manage Equipment' : 'Equipment Overview' ?></h1>
 
     <div class="eq-actions">
-      <?php if ($role === 'Owner'): ?>
+      <?php if ($canEdit): ?>
   <a class="back-dashboard" href="/scenium/equipment-add.php">
     + Add Equipment
   </a>
