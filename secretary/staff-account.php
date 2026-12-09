@@ -339,7 +339,7 @@ $csrf = $_SESSION['staff_manage_csrf'];
 
   <p>
     <a class="back-dashboard" href="employees.php">
-      ← Back to Manage Staff
+      Back to Manage Staff
     </a>
   </p>
 
