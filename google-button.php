@@ -4,8 +4,18 @@ if (isset($_SESSION['user_id'])) {
     return;
 }
 
-$googleSettings = require
-    (getenv('SCENIUM_GOOGLE_CONFIG') ?: 'C:/xampp/scenium-private/google-config.php');
+if (getenv('GOOGLE_CLIENT_ID')) {
+    $googleSettings = [
+        'client_id'    => getenv('GOOGLE_CLIENT_ID'),
+        'redirect_uri' => getenv('GOOGLE_REDIRECT_URI') ?: 'https://scenium.onrender.com/scenium/google-auth.php',
+    ];
+} else {
+$localGoogleConfig = 'D:/database/htdocs/scenium-private/google-config.php';
+    if (!is_file($localGoogleConfig)) {
+        die('The private Google configuration file was not found.');
+    }
+    $googleSettings = require $localGoogleConfig;
+}
 
 if (
     empty($_SESSION['google_login']) ||
