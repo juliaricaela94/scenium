@@ -186,6 +186,11 @@ $cards = [
 </a>
 
 
+<a class="owner-tile owner-bookings" href="reports.php">
+  <h2>Reports and AI Analysis</h2>
+  <p>Review booking trends, equipment preparation, and payment status.</p>
+  <span class="owner-tile-link">Open reports →</span>
+</a>
     </nav>
 
         <?php require __DIR__ . '/booking-calendar.php'; ?>
@@ -351,9 +356,9 @@ $cards = [
 
             <div class="analytics-insight">
                 <span class="owner-label">REPORT EXPLANATION</span>
-                <h3>What the graph shows</h3>
+                <h3>What the graph shows</h3><p><a href="reports.php">Open reports and generate AI analysis →</a></p>
                 <span class="analytics-badge">
-                    Automatic summary — AI not connected
+                    Calculated booking summary
                 </span>
 
                 <?php if ($total === 0): ?>
