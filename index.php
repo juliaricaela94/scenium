@@ -243,7 +243,6 @@
                 <a class="home-secondary" href="login.php">Sign in to book</a>
             </nav>
 
-            <small>Let's gooooooooo bbs Primo</small>
         </section>
     </main>
 

@@ -588,7 +588,7 @@ if ($bookingId) {
 
   <p>
     <a class="back-dashboard" href="<?= e($dashboards[$role]) ?>">
-      ← Back to Dashboard
+      Back to Dashboard
     </a>
   </p>
 

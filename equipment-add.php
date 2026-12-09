@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/config.php';
-require_role('Maintenance Staff');
+require_role('Owner');
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
@@ -101,7 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $rate = $rateText;
         }
 
-        $maintenanceId = (int)$_SESSION['user_id'];
+        $ownerId = (int)$_SESSION['user_id'];
 
         $db->begin_transaction();
         $inTransaction = true;
@@ -113,16 +113,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              WHERE user_id = ?
              FOR UPDATE"
         );
-        $account->execute([$maintenanceId]);
-        $maintenanceAccount = $account->get_result()->fetch_assoc();
+        $account->execute([$ownerId]);
+        $owner = $account->get_result()->fetch_assoc();
 
         if (
-            !$maintenanceAccount ||
-            $maintenanceAccount['role'] !== 'Maintenance Staff' ||
-            $maintenanceAccount['account_status'] !== 'Active'
+            !$owner ||
+            $owner['role'] !== 'Owner' ||
+            $owner['account_status'] !== 'Active'
         ) {
             throw new InvalidArgumentException(
-                'Only an active Maintenance Staff account can add equipment.'
+                'Only an active Owner account can add equipment.'
             );
         }
 
@@ -198,7 +198,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $unitId,
                 'Added to inventory. Awaiting initial inspection '
                 . 'and physical QR labeling.',
-                $maintenanceId
+                $ownerId
             ]);
         }
 
@@ -243,7 +243,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <p>
     <a href="/scenium/equipment.php" class="back-dashboard">
-      ← Back to Equipment
+      Back to Equipment
     </a>
   </p>
 

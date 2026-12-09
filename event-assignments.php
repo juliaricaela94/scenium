@@ -426,7 +426,7 @@ $assignedIds = array_map(
 
   <p>
     <a class="back-dashboard" href="<?= e($dashboard) ?>">
-      ← Back to Dashboard
+      Back to Dashboard
     </a>
   </p>
 
