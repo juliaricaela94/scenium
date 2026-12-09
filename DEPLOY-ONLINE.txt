@@ -1,0 +1,18 @@
+SCENIUM ONLINE DEPLOY (Docker host such as Render, Railway or Fly.io)
+
+1. Put the scenium folder in a GitHub repo (private). Do NOT commit any password files.
+2. Create a new Web Service from the repo. Choose "Docker" (it uses the Dockerfile).
+3. Add these environment variables:
+   SCENIUM_DB_PASSWORD   your Supabase database password
+   (optional) SCENIUM_DB_HOST, SCENIUM_DB_USER if they change
+4. Google login (optional): upload google-config.php as a secret file and set
+   SCENIUM_GOOGLE_CONFIG to its path. Add your new site URL to the Google Cloud
+   console (authorized origins and redirect URIs). Same idea for Facebook with
+   SCENIUM_FACEBOOK_CONFIG and its redirect_uri.
+5. Open https://YOUR-SITE.onrender.com/  (it goes to /scenium/index.php)
+
+KNOWN LIMITS ONLINE
+- Forgot password only works on localhost (it saves the reset link to a file on the laptop,
+  it does not send email). It needs an email service before it can work online.
+- Customer uploads saved to local disk are lost on redeploy on most free hosts.
+- Free hosts sleep when idle, so the first load can be slow.
