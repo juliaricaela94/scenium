@@ -72,7 +72,19 @@ $list = $db->query(
          u.role,
          u.account_status,
          e.contact_number,
-         e.availability_status
+         CASE
+             WHEN u.role = 'Maintenance Staff' THEN 'Not applicable'
+             WHEN EXISTS (
+                 SELECT 1
+                 FROM event_staff_assignment a
+                 JOIN booking b ON b.booking_id = a.booking_id
+                 WHERE a.staff_user_id = u.user_id
+                   AND a.assignment_status = 'Assigned'
+                   AND b.booking_status = 'Approved'
+                   AND b.end_datetime > NOW()
+             ) THEN 'Assigned'
+             ELSE 'Available'
+         END AS availability_status
      FROM employee e
      JOIN `user` u ON u.user_id = e.user_id
      WHERE u.role IN ('Event Staff', 'Maintenance Staff')
