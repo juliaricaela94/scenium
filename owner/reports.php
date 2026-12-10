@@ -50,7 +50,7 @@ $monthNames=['January','February','March','April','May','June','July','August','
 <section class="sc-reports">
   <header><span class="owner-label">SCENIUM MANAGEMENT</span><h1>Reports and AI Analysis</h1>
     <p>Booking activity, equipment preparation, and payment status.</p>
-    <div class="sc-tools"><a href="dashboard.php">← Back to dashboard</a><button type="button" id="report-print">Print / Save PDF</button></div>
+    <div class="sc-tools"><a href="dashboard.php">Back to dashboard</a><button type="button" id="report-print">Print / Save PDF</button></div>
   </header>
   <?php if($isDemo): ?>
   <p class="sc-notice"><strong>DEMO — FICTIONAL SAMPLE DATA</strong><br>
@@ -63,7 +63,6 @@ $monthNames=['January','February','March','April','May','June','July','August','
     <input id="report-year" name="year" type="number" min="2000" max="<?= (int)$now->format('Y') ?>" value="<?= $year ?>" <?= $isDemo?'readonly':'' ?> required>
     <?php if($isDemo): ?><input type="hidden" name="mode" value="demo"><?php endif; ?>
     <button type="submit">View report</button>
-    <?php if(!$isDemo): ?><button type="submit" name="mode" value="demo">Try Demo Analysis</button><?php endif; ?>
   </form>
   <?php if($error!==''): ?><p role="alert" class="sc-notice"><?= e($error) ?></p><?php endif; ?>
   <?php if($data!==null): $p=$data['payload']; ?>
