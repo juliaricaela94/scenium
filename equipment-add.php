@@ -118,11 +118,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (
             !$owner ||
-            'Only an active Maintenance Staff account can add equipment.'
+            $owner['role'] !== 'Maintenance Staff' ||
             $owner['account_status'] !== 'Active'
         ) {
             throw new InvalidArgumentException(
-                'Only an active Owner account can add equipment.'
+                'Only an active Maintenance Staff account can add equipment.'
             );
         }
 
