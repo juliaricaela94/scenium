@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/config.php';
-require_role('Owner');
+require_role('Maintenance Staff');
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (
             !$owner ||
-            $owner['role'] !== 'Owner' ||
+            'Only an active Maintenance Staff account can add equipment.'
             $owner['account_status'] !== 'Active'
         ) {
             throw new InvalidArgumentException(
